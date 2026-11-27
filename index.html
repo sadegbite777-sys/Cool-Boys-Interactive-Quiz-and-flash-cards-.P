@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f6f5fb">
+  <meta name="description" content="A bright, focused study space for lessons, quizzes, and flashcards.">
+  <title>StudySpace — Make learning stick</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" aria-label="StudySpace home">
+        <span class="brand-mark"><span></span><span></span><span></span><span></span></span>
+        <span>study<span class="brand-light">space</span></span>
+      </a>
+
+      <div class="workspace-label">WORKSPACE</div>
+      <nav class="main-nav" aria-label="Main navigation">
+        <button class="nav-link active" data-view="dashboard"><span class="nav-icon">⌂</span>Overview</button>
+        <button class="nav-link" data-view="lessons"><span class="nav-icon">▤</span>My lessons</button>
+        <button class="nav-link" data-view="quizzes"><span class="nav-icon">☷</span>Quizzes</button>
+        <button class="nav-link" data-view="flashcards"><span class="nav-icon">▣</span>Flashcards</button>
+      </nav>
+
+      <div class="workspace-label tools-label">YOUR PROGRESS</div>
+      <button class="nav-link" data-view="progress"><span class="nav-icon">↗</span>Progress</button>
+
+      <div class="sidebar-bottom">
+        <div class="focus-card">
+          <div class="focus-spark">✦</div>
+          <strong>Small steps add up.</strong>
+          <p>You're building a great study habit. Keep going!</p>
+          <div class="focus-progress"><span></span></div>
+          <small>3 of 5 study days this week</small>
+        </div>
+        <button class="profile-button" aria-label="Student profile">
+          <span class="avatar">J</span>
+          <span class="profile-info"><strong>Jamie Parker</strong><small>Student account</small></span>
+          <span class="profile-menu">···</span>
+        </button>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobileMenu" aria-label="Open navigation">☰</button>
+        <div class="breadcrumb"><span>Workspace</span><span class="crumb-slash">/</span><strong id="breadcrumbCurrent">Overview</strong></div>
+        <div class="topbar-actions">
+          <label class="search-box">
+            <span>⌕</span>
+            <input id="searchInput" type="search" placeholder="Search lessons..." aria-label="Search lessons">
+            <kbd>⌘ K</kbd>
+          </label>
+          <button class="icon-button notification-button" aria-label="Notifications">♧<i></i></button>
+        </div>
+      </header>
+
+      <div class="content" id="content">
+        <section class="view-panel active" id="dashboardView">
+          <div class="welcome-row">
+            <div>
+              <div class="eyebrow"><span class="eyebrow-dot"></span> YOUR LEARNING SPACE</div>
+              <h1>Good morning, Jamie <span class="wave">✦</span></h1>
+              <p class="welcome-copy">A little progress each day adds up to big results.</p>
+            </div>
+            <button class="date-pill"><span>▦</span> Tuesday, October 24 <span class="chevron">⌄</span></button>
+          </div>
+
+          <section class="hero-card">
+            <div class="hero-content">
+              <span class="hero-tag"><span>✦</span> YOUR DAILY MOMENTUM</span>
+              <h2>Make today<br>count.</h2>
+              <p>You're one focused session away from making a great learning day.</p>
+              <button class="button button-light" id="startSession">Start a study session <span>→</span></button>
+            </div>
+            <div class="hero-art" aria-hidden="true">
+              <div class="art-orbit orbit-one"></div>
+              <div class="art-orbit orbit-two"></div>
+              <div class="art-sun"></div>
+              <div class="art-book">
+                <div class="book-page"><span></span><span></span><span></span></div>
+                <div class="book-page page-right"><span></span><span></span><span></span></div>
+              </div>
+              <div class="art-star star-one">✦</div><div class="art-star star-two">✧</div>
+              <div class="art-leaf leaf-one"></div><div class="art-leaf leaf-two"></div>
+            </div>
+            <div class="hero-pagination"><span class="selected"></span><span></span><span></span></div>
+          </section>
+
+          <section class="stats-grid" aria-label="Study statistics">
+            <article class="stat-card">
+              <div class="stat-top"><span class="stat-icon purple-icon">◷</span><span class="stat-trend">↗ 12%</span></div>
+              <div class="stat-number" id="minutesStat">2.5<span>h</span></div><div class="stat-label">Study time this week</div>
+              <div class="mini-bars" aria-hidden="true"><i style="height:35%"></i><i style="height:53%"></i><i style="height:42%"></i><i style="height:76%"></i><i style="height:58%"></i><i style="height:92%"></i><i class="today-bar" style="height:66%"></i></div>
+              <div class="chart-days"><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span></div>
+            </article>
+            <article class="stat-card">
+              <div class="stat-top"><span class="stat-icon coral-icon">♨</span><span class="muted-tiny">PERSONAL BEST: 12</span></div>
+              <div class="stat-number"><span id="streakStat">7</span><span class="number-suffix"> days</span></div><div class="stat-label">Current study streak</div>
+              <div class="streak-days"><i class="done">M</i><i class="done">T</i><i class="done">W</i><i class="done">T</i><i class="done">F</i><i class="done">S</i><i class="today">S</i></div>
+              <div class="streak-caption">You're on fire! Keep the streak alive.</div>
+            </article>
+            <article class="stat-card">
+              <div class="stat-top"><span class="stat-icon green-icon">✓</span><span class="stat-trend">↗ 8%</span></div>
+              <div class="stat-number"><span id="accuracyStat">86</span><span>%</span></div><div class="stat-label">Quiz accuracy</div>
+              <div class="accuracy-track"><span id="accuracyProgress"></span></div>
+              <div class="accuracy-caption"><span>Great work — you're improving!</span><b>+8%</b></div>
+            </article>
+          </section>
+
+          <div class="section-heading">
+            <div><h2>Pick up where you left off</h2><p>Your learning journey, right where you left it.</p></div>
+            <button class="text-button" data-view="lessons">View all lessons <span>→</span></button>
+          </div>
+          <section class="lesson-grid" id="dashboardLessons"></section>
+
+          <div class="section-heading lower-heading">
+            <div><h2>Make it stick</h2><p>Choose your next step and keep your momentum.</p></div>
+          </div>
+          <section class="quick-actions">
+            <button class="quick-card quiz-quick" data-view="quizzes"><span class="quick-icon">☷</span><span><strong>Take a quick quiz</strong><small>Test what you've learned</small></span><span class="quick-arrow">↗</span></button>
+            <button class="quick-card cards-quick" data-view="flashcards"><span class="quick-icon">▣</span><span><strong>Review flashcards</strong><small>Strengthen your memory</small></span><span class="quick-arrow">↗</span></button>
+            <button class="quick-card lessons-quick" data-view="lessons"><span class="quick-icon">▤</span><span><strong>Explore a lesson</strong><small>Learn something new</small></span><span class="quick-arrow">↗</span></button>
+          </section>
+          <div class="section-heading essentials-heading">
+            <div><h2>Study smarter, not longer</h2><p>Four evidence-informed habits to help learning last.</p></div>
+          </div>
+          <section class="study-principles" aria-label="Foundations for effective studying">
+            <article class="principle-card"><span class="principle-icon recall-icon">↻</span><div><h3>Active recall</h3><p>Close your notes and try to retrieve the idea from memory.</p></div></article>
+            <article class="principle-card"><span class="principle-icon spacing-icon">◷</span><div><h3>Spaced practice</h3><p>Return to a topic over several days instead of cramming.</p></div></article>
+            <article class="principle-card"><span class="principle-icon mix-icon">⤨</span><div><h3>Mix it up</h3><p>Alternate related subjects to practise choosing the right method.</p></div></article>
+            <article class="principle-card"><span class="principle-icon rest-icon">☼</span><div><h3>Rest &amp; reflect</h3><p>Take short breaks and finish by noting what still feels unclear.</p></div></article>
+          </section>
+          <footer class="footer-note">Made for curious minds <span>✦</span></footer>
+        </section>
+
+        <section class="view-panel" id="lessonsView">
+          <div class="page-heading"><div class="eyebrow"><span class="eyebrow-dot"></span> LEARN AT YOUR PACE</div><h1>Your lessons</h1><p>Explore bite-sized lessons and keep growing your knowledge.</p></div>
+          <div class="filter-row"><div class="filter-tabs" id="lessonFilters"></div><span class="sort-label"></span></div>
+          <section class="lesson-grid full-lesson-grid" id="allLessons"></section>
+        </section>
+
+        <section class="view-panel" id="quizzesView">
+          <div class="page-heading"><div class="eyebrow"><span class="eyebrow-dot"></span> PRACTICE MAKES PROGRESS</div><h1>Quiz yourself</h1><p>Low-pressure practice to help you remember more, for longer.</p></div>
+          <div class="quiz-overview">
+            <div class="quiz-intro"><span class="big-quiz-icon">☷</span><div><h2>Ready for a quick challenge?</h2><p>Choose any topic to shuffle and play its 30-question quiz.</p></div></div>
+            <div class="quiz-subjects" id="quizSubjects"></div>
+          </div>
+          <div class="section-heading quiz-history-heading"><div><h2>Choose a topic</h2><p>Each topic has its own AI-generated 30-question quiz.</p></div></div>
+          <section class="lesson-grid" id="quizLessons"></section>
+        </section>
+
+        <section class="view-panel" id="flashcardsView">
+          <div class="page-heading"><div class="eyebrow"><span class="eyebrow-dot"></span> RETRIEVAL PRACTICE</div><h1>Flashcards</h1><p>Small, focused reviews help move facts into long-term memory.</p></div>
+          <div class="flashcard-layout">
+            <div class="flashcard-main">
+              <div class="flashcard-toolbar"><span class="subject-chip"><span class="subject-dot science-dot"></span> <span id="flashSubject">Science</span></span><span class="card-count"><b id="flashIndex">1</b> / <span id="flashTotal">5</span></span></div>
+              <div class="flashcard-topic-picker"><label for="flashTopicSelect">Choose a subject and topic<select id="flashTopicSelect"></select></label><button class="button button-outline" id="loadFlashTopic">Load 30 AI flashcards</button></div>
+              <button class="flashcard" id="flashcard" aria-label="Flip flashcard">
+                <span class="card-face card-front"><span class="card-kicker">QUESTION</span><span class="card-question" id="flashQuestion"></span><span class="flip-hint">Click to reveal answer <span>↻</span></span></span>
+                <span class="card-face card-back"><span class="card-kicker">ANSWER</span><span class="card-answer" id="flashAnswer"></span><span class="flip-hint">Click to see question <span>↻</span></span></span>
+              </button>
+              <div class="flash-controls"><button class="button button-outline" id="prevFlash">← Previous</button><button class="button button-primary" id="nextFlash">Next card <span>→</span></button></div>
+              <div class="recall-buttons"><span>How well did you know it?</span><button data-recall="again">↻ Again</button><button data-recall="hard">◒ Hard</button><button data-recall="easy">✓ Got it</button></div>
+            </div>
+            <aside class="flash-side">
+              <div class="side-card"><div class="side-card-icon">✦</div><h3>Study tip</h3><p>Try to recall the answer before flipping. The effort of remembering is what makes it stick.</p></div>
+              <div class="side-card deck-card"><span class="deck-label">YOUR DECK</span><h3 id="deckTitle">Science basics</h3><p id="deckDescription">Cells, energy &amp; ecosystems</p><div class="deck-progress"><span id="deckProgress"></span></div><div class="deck-count"><span id="knownCount">0</span> cards marked as known <span>→</span></div></div>
+              <button class="change-deck" id="changeDeck">↻ &nbsp; Shuffle this deck</button>
+            </aside>
+          </div>
+        </section>
+
+        <section class="view-panel" id="progressView">
+          <div class="page-heading"><div class="eyebrow"><span class="eyebrow-dot"></span> LOOK HOW FAR YOU'VE COME</div><h1>Your progress</h1><p>Every session counts. Here's a snapshot of your learning journey.</p></div>
+          <section class="progress-summary">
+            <article><span class="summary-icon purple-icon">◷</span><strong id="progressHours">2.5h</strong><small>Study time this week</small><span class="summary-note">↗ 12% from last week</span></article>
+            <article><span class="summary-icon green-icon">✓</span><strong><span id="progressAccuracy">86</span>%</strong><small>Average quiz accuracy</small><span class="summary-note">↗ 8% from last week</span></article>
+            <article><span class="summary-icon coral-icon">♨</span><strong><span id="progressStreak">7</span> days</strong><small>Current study streak</small><span class="summary-note">Your personal best is 12 days</span></article>
+          </section>
+          <div class="progress-panels">
+            <section class="progress-panel"><div class="panel-title"><div><h2>Weekly study time</h2><p>You're building a consistent routine.</p></div><span class="week-select">This week ⌄</span></div><div class="week-chart" id="weekChart"></div><div class="chart-legend"><span><i></i> Study time</span><b>2h 30m <small>this week</small></b></div></section>
+            <section class="progress-panel"><div class="panel-title"><div><h2>Subject confidence</h2><p>Keep revisiting the tricky bits.</p></div></div><div class="confidence-list" id="confidenceList"></div></section>
+          </div>
+          <div class="encouragement"><span>✦</span><p><strong>You're doing better than you think.</strong> Consistency matters more than long study sessions. Keep showing up!</p><span class="encourage-spark">✧</span></div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="studyModal" aria-hidden="true">
+    <section class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" id="closeModal" aria-label="Close dialog">×</button>
+      <div id="modalContent"></div>
+    </section>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="script.js"></script>
+</body>
+</html>
